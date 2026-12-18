@@ -1,16 +1,11 @@
 
 import React, { Suspense, lazy } from "react";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
 const Notes = lazy(() => import("./pages/Notes"));
 const FeaturedNotes = lazy(() => import("./pages/FeaturedNotes"));
-const AdditionalContents = lazy(() => import("./pages/AdditionalContents"));
 const Portfolio = lazy(() => import("./pages/Portfolio"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 const AboutPage = lazy(() => import("./pages/About"));
@@ -29,16 +24,10 @@ const RouteFallback = () => (
   </div>
 );
 
-const queryClient = new QueryClient();
-
 const App = () => {
   useSmoothScroll();
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
         <BrowserRouter>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
@@ -47,7 +36,6 @@ const App = () => {
               <Route path="/notes/featured" element={<FeaturedNotes />} />
               <Route path="/notes/featured/page/:page" element={<FeaturedNotes />} />
               <Route path="/notes/:id" element={<Notes />} />
-              <Route path="/additional-contents" element={<AdditionalContents />} />
               <Route path="/portfolio" element={<Portfolio />} />
               <Route path="/portfolio/:projectId" element={<ProjectDetail />} />
               <Route path="/about" element={<AboutPage />} />
@@ -63,8 +51,6 @@ const App = () => {
             </Routes>
           </Suspense>
         </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
   );
 };
 

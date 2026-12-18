@@ -82,13 +82,6 @@ const BlogPreview = () => {
           >
             Featured Notes
           </Button>
-          <Button 
-            onClick={() => navigate('/additional-contents')}
-            variant="ghost"
-            className="h-11 rounded-full px-5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-purple-200 dark:hover:text-white"
-          >
-            Additional Contents
-          </Button>
         </div>
       </div>
     </section>

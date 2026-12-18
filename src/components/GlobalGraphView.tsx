@@ -141,7 +141,7 @@ const GlobalGraphView: React.FC<GlobalGraphViewProps> = ({
         link.strength(linkForce).distance(linkDistance);
       }
 
-      fg.d3AlphaTarget(IDLE_ALPHA_TARGET);
+      fg.d3AlphaTarget?.(IDLE_ALPHA_TARGET);
       fg.d3ReheatSimulation();
     }
   }, [centerForce, repelForce, linkForce, linkDistance]);
@@ -160,7 +160,7 @@ const GlobalGraphView: React.FC<GlobalGraphViewProps> = ({
 
     idleAlphaTimeoutRef.current = window.setTimeout(() => {
       if (graphRef.current === fg) {
-        fg.d3AlphaTarget(IDLE_ALPHA_TARGET);
+        fg.d3AlphaTarget?.(IDLE_ALPHA_TARGET);
       }
       idleAlphaTimeoutRef.current = null;
     }, 600);
@@ -208,13 +208,13 @@ const GlobalGraphView: React.FC<GlobalGraphViewProps> = ({
     if (!fg) return;
     try {
       fg.resumeAnimation?.();
-      fg.d3AlphaTarget(0.08);
+      fg.d3AlphaTarget?.(0.08);
       fg.zoomToFit(650, inline ? 20 : isFullscreen ? 120 : 36);
     } catch {
       /* ignore zoom errors before the graph is fully laid out */
     }
     const t = window.setTimeout(() => {
-      if (graphRef.current === fg) fg.d3AlphaTarget(IDLE_ALPHA_TARGET);
+      if (graphRef.current === fg) fg.d3AlphaTarget?.(IDLE_ALPHA_TARGET);
     }, 900);
     return () => window.clearTimeout(t);
   }, [resetNonce, isLoading, graphData.nodes.length, inline, isFullscreen]);
@@ -224,7 +224,7 @@ const GlobalGraphView: React.FC<GlobalGraphViewProps> = ({
       nodeDragResumedRef.current = true;
       graphRef.current?.resumeAnimation?.();
     }
-    graphRef.current?.d3AlphaTarget(0.25);
+    graphRef.current?.d3AlphaTarget?.(0.25);
   }, []);
 
   // Smooth release after dragging (Obsidian-like)
@@ -239,7 +239,7 @@ const GlobalGraphView: React.FC<GlobalGraphViewProps> = ({
     rearrangeTimeoutRef.current = window.setTimeout(() => {
       node.fx = undefined;
       node.fy = undefined;
-      graphRef.current?.d3AlphaTarget(IDLE_ALPHA_TARGET);
+      graphRef.current?.d3AlphaTarget?.(IDLE_ALPHA_TARGET);
     }, 2000);
   };
 
@@ -562,7 +562,7 @@ const GlobalGraphView: React.FC<GlobalGraphViewProps> = ({
                 onEngineStop={() => {
                   // Stay alive at a low idle alpha so pan/zoom redraws stay
                   // crisp; the simulation effectively idles instead of freezing.
-                  graphRef.current?.d3AlphaTarget(IDLE_ALPHA_TARGET);
+                  graphRef.current?.d3AlphaTarget?.(IDLE_ALPHA_TARGET);
                 }}
                 nodeCanvasObject={(node: GraphNode, ctx: CanvasRenderingContext2D, globalScale: number) => {
                   const label = node.title;

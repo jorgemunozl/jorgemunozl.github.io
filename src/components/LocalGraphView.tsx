@@ -139,7 +139,7 @@ const LocalGraphView: React.FC<LocalGraphViewProps> = ({
         link.strength(linkForce).distance(linkDistance);
       }
 
-      fg.d3AlphaTarget(IDLE_ALPHA_TARGET);
+      fg.d3AlphaTarget?.(IDLE_ALPHA_TARGET);
       fg.d3ReheatSimulation();
     }
   }, [centerForce, repelForce, linkForce, linkDistance]);
@@ -175,10 +175,10 @@ const LocalGraphView: React.FC<LocalGraphViewProps> = ({
     const fg = graphRef.current;
     if (!fg) return;
     fg.resumeAnimation?.();
-    fg.d3AlphaTarget(0.08);
+    fg.d3AlphaTarget?.(0.08);
     fg.zoomToFit(isFullscreen ? 900 : 600, isFullscreen ? 120 : 36);
     const t = window.setTimeout(() => {
-      if (graphRef.current === fg) fg.d3AlphaTarget(IDLE_ALPHA_TARGET);
+      if (graphRef.current === fg) fg.d3AlphaTarget?.(IDLE_ALPHA_TARGET);
     }, 900);
     return () => window.clearTimeout(t);
   }, [resetNonce, isLoading, graphData.nodes.length, isFullscreen]);
@@ -191,7 +191,7 @@ const LocalGraphView: React.FC<LocalGraphViewProps> = ({
     node.fx = node.x;
     node.fy = node.y;
     if (graphRef.current) {
-      graphRef.current.d3AlphaTarget(0.25);
+      graphRef.current.d3AlphaTarget?.(0.25);
       graphRef.current.d3ReheatSimulation();
     }
   };
@@ -204,14 +204,14 @@ const LocalGraphView: React.FC<LocalGraphViewProps> = ({
       const fg = graphRef.current;
       // Brief settle phase, then relax to the idle baseline (instead of 0)
       // so the simulation continues to breathe.
-      fg.d3AlphaTarget(0.08);
+      fg.d3AlphaTarget?.(0.08);
       fg.d3ReheatSimulation();
       if (dragCooldownTimeout.current) {
         clearTimeout(dragCooldownTimeout.current);
       }
       dragCooldownTimeout.current = window.setTimeout(() => {
         if (graphRef.current === fg) {
-          fg.d3AlphaTarget(IDLE_ALPHA_TARGET);
+          fg.d3AlphaTarget?.(IDLE_ALPHA_TARGET);
         }
         dragCooldownTimeout.current = null;
       }, 2000);
@@ -249,11 +249,11 @@ const LocalGraphView: React.FC<LocalGraphViewProps> = ({
         fg.zoomToFit(duration, padding);
       }
 
-      fg.d3AlphaTarget(0.15);
+      fg.d3AlphaTarget?.(0.15);
       alphaResetTimeoutRef.current = window.setTimeout(() => {
         if (graphRef.current === fg) {
           // Settle back to the idle baseline so subtle drift continues.
-          fg.d3AlphaTarget(IDLE_ALPHA_TARGET);
+          fg.d3AlphaTarget?.(IDLE_ALPHA_TARGET);
         }
         alphaResetTimeoutRef.current = null;
       }, duration + 160);
@@ -480,7 +480,7 @@ const LocalGraphView: React.FC<LocalGraphViewProps> = ({
                 onEngineStop={() => {
                   // Keep the simulation idling so pan/zoom redraws stay
                   // crisp; freezing causes stale frames during interactions.
-                  graphRef.current?.d3AlphaTarget(IDLE_ALPHA_TARGET);
+                  graphRef.current?.d3AlphaTarget?.(IDLE_ALPHA_TARGET);
                 }}
                 nodeCanvasObject={(node: GraphNode, ctx: CanvasRenderingContext2D, globalScale: number) => {
                   const label = node.title;

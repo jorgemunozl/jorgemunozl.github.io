@@ -126,7 +126,7 @@ const timelineSections: TimelineSection[] = [
         title: 'First university enrollment',
         description:
           'Entered National University of the Center of Peru. Transition from secondary education to formal higher education.',
-        image: '/images/uncp.jpg',
+        image: '/images/uncp.webp',
         imageAlt: 'UNCP enrollment',
         date: '2022-12-01',
       },
@@ -134,7 +134,7 @@ const timelineSections: TimelineSection[] = [
         title: 'Academic selection program',
         description:
           'Selected for an advanced high school group. Early orientation toward structured learning and problem-focused study.',
-        image: '/images/ingeneria_college.jpg',
+        image: '/images/ingeneria_college.webp',
         imageAlt: 'Advanced high school program',
         date: '2022-03-15',
       },

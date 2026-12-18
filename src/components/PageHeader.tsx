@@ -23,7 +23,6 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, showHomeButton = true })
     { label: 'Home', path: '/' },
     { label: 'Portfolio', path: '/portfolio' },
     { label: 'All Notes', path: '/notes' },
-    { label: 'Additional Contents', path: '/additional-contents' },
   ];
 
   const isActive = (path: string) => {

@@ -1,12 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { BookOpen, Calendar, Search, Clock, ArrowLeft, ExternalLink, Network, Download, Star, ChevronDown } from 'lucide-react';
 import WikiMarkdown from '@/components/WikiMarkdown';
-import GlobalGraphView from '@/components/GlobalGraphView';
-import LocalGraphView from '@/components/LocalGraphView';
 import RelativityFieldLines from '@/components/RelativityFieldLines';
 import Footer from '@/components/Footer';
 import TopControls from '@/components/TopControls';
@@ -15,6 +13,10 @@ import { blogPostsMeta } from '@/components/data/notesMeta';
 import { prebuiltGraphData } from '@/components/data/prebuiltGraph';
 import type { BlogPost } from '@/types/notes';
 import { fetchNoteBody, getCachedNoteBody } from '@/utils/noteBodies';
+
+// The graph stack (d3 + force-graph) only downloads once the reader opens it.
+const GlobalGraphView = lazy(() => import('@/components/GlobalGraphView'));
+const LocalGraphView = lazy(() => import('@/components/LocalGraphView'));
 
 const importedBlogPosts: BlogPost[] = blogPostsMeta.map((m) => ({
   ...m,
@@ -409,12 +411,16 @@ const Notes = () => {
           </div>
 
           {/* Local Graph View Component for Individual Notes */}
-          <LocalGraphView
+          {showGraphView && (
+            <Suspense fallback={null}>
+              <LocalGraphView
             isVisible={showGraphView}
             onClose={() => setShowGraphView(false)}
             onNodeClick={handleGraphNodeClick}
             currentNote={selectedPost.title}
           />
+            </Suspense>
+          )}
         </div>
         <Footer />
       </div>
@@ -611,12 +617,16 @@ const Notes = () => {
           )}
           
           {/* Global Graph View Component for Notes Overview */}
-          <GlobalGraphView
+          {showGraphView && (
+            <Suspense fallback={null}>
+              <GlobalGraphView
             isVisible={showGraphView}
             onClose={() => setShowGraphView(false)}
             onNodeClick={handleGraphNodeClick}
             inline={false}
           />
+            </Suspense>
+          )}
         </div>
       </div>
       

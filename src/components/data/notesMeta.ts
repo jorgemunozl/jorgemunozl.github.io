@@ -1,5 +1,5 @@
 // Auto-generated file - do not edit manually
-// Generated on: 2026-11-25T14:00:04.132Z
+// Generated on: 2026-12-18T19:24:13.279Z
 
 import type { BlogPostMeta } from '@/types/notes';
 
