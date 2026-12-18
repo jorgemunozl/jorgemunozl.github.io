@@ -1,0 +1,14 @@
+:root { color-scheme: light dark; --fg: #1c1c1c; --bg: #fbfaf8; --muted: #6b6b6b; --line: #e4e1da; --link: #2455c3; }
+@media (prefers-color-scheme: dark) { :root { --fg: #e6e6e6; --bg: #141414; --muted: #9a9a9a; --line: #2c2c2c; --link: #8fb0ff; } }
+body { margin: 0 auto; max-width: 44rem; padding: 1.5rem 1rem 4rem; background: var(--bg); color: var(--fg); font: 1.05rem/1.65 system-ui, sans-serif; overflow-wrap: break-word; }
+a { color: var(--link); }
+nav { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .75rem; margin-bottom: 2rem; }
+h1, h2, h3 { line-height: 1.25; }
+time { color: var(--muted); font-size: .85rem; }
+.notes { list-style: none; padding: 0; }
+.notes li { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--line); }
+img { max-width: 100%; height: auto; }
+pre, table, .katex-display { overflow-x: auto; overflow-y: hidden; }
+pre { border: 1px solid var(--line); padding: 1rem; border-radius: 6px; }
+table { display: block; border-collapse: collapse; }
+td, th { border: 1px solid var(--line); padding: .3rem .6rem; }

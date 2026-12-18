@@ -3,7 +3,7 @@
 //
 //   node scripts/linkedin.js auth-url            print the URL to authorize your app
 //   node scripts/linkedin.js token <code>        exchange the ?code=... for an access token
-//   node scripts/linkedin.js post <noteId> [--send]   dry-run by default; --send publishes
+//   node scripts/linkedin.js post <slug> [--send]   dry-run by default; --send publishes
 //
 // Env (put in .env.linkedin, which is git-ignored):
 //   LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET
@@ -58,12 +58,11 @@ if (cmd === 'auth-url') {
   if (!res.ok) { console.error(j); process.exit(1); }
   console.log(`LINKEDIN_ACCESS_TOKEN=${j.access_token}\n# expires in ${Math.round(j.expires_in / 86400)} days`);
 } else if (cmd === 'post') {
-  const src = readFileSync(join(root, 'src/components/data/notesMeta.ts'), 'utf8');
-  const posts = JSON.parse(src.slice(src.indexOf('= [') + 2, src.lastIndexOf(']') + 1));
-  const note = posts.find((p) => p.id === arg);
-  if (!note) { console.error(`No note with id "${arg}". Ids: ${posts.map((p) => p.id).join(', ')}`); process.exit(1); }
-  const url = `${SITE}/notes/${note.id}`;
-  const commentary = `${note.title}\n\n${note.excerpt.replace(/\.\.\.$/, '…')}\n\n${url}`;
+  const posts = JSON.parse(readFileSync(join(root, 'docs/notes.json'), 'utf8'));
+  const note = posts.find((p) => p.slug === arg);
+  if (!note) { console.error(`No note with slug "${arg}". Slugs: ${posts.map((p) => p.slug).join(', ')}`); process.exit(1); }
+  const url = `${SITE}/notes/${note.slug}/`;
+  const commentary = `${note.title}\n\n${note.excerpt}\n\n${url}`;
   console.log('--- post preview ---\n' + commentary + '\n--------------------');
   if (flag !== '--send') { console.log('Dry run. Add --send to publish.'); process.exit(0); }
 
@@ -91,5 +90,5 @@ if (cmd === 'auth-url') {
   if (res.status === 201) console.log('Posted:', res.headers.get('x-restli-id'));
   else { console.error(res.status, await res.text()); process.exit(1); }
 } else {
-  console.log('usage: auth-url | token <code> | post <noteId> [--send]');
+  console.log('usage: auth-url | token <code> | post <slug> [--send]');
 }

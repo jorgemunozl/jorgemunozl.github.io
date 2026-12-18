@@ -1,10 +1,6 @@
-# jorgemunozl.github.io
+# Publish
 
-Personal site (Vite + React), deployed to GitHub Pages from the `docs/` folder.
+1. Put notes (`.md`) in `~/vaults/personal/publish/`. Add `cv.pdf` there for a CV link.
+2. Run `pnpm publish-notes`.
 
-```bash
-npm install
-npm run dev
-```
-
-**Updating copy, notes, portfolio, PDFs, and images:** see **[CONTENT_GUIDE.md](./CONTENT_GUIDE.md)**.
+The site shows exactly what is in that folder. `drafts/` is not published.
