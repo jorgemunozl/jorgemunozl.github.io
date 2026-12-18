@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arch Linux for scientific computing</title>
+<meta name="description" content="Rolling release — always get the latest kernel, compilers (GCC, Clang), Python, CUDA, ROCm. No waiting 6 months for a new Ubuntu release to get update">
+<link rel="canonical" href="https://jorgemunozl.github.io/notes/arch-linux-for-scientific-computing/">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="Arch Linux for scientific computing">
+<meta property="og:description" content="Rolling release — always get the latest kernel, compilers (GCC, Clang), Python, CUDA, ROCm. No waiting 6 months for a new Ubuntu release to get update">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jorgemunozl.github.io/notes/arch-linux-for-scientific-computing/">
+<meta property="og:image" content="https://jorgemunozl.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQPD71NTXH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PQPD71NTXH')</script>
+</head>
+<body>
+<nav><a href="/">Jorge Munoz</a><span><a href="/notes/">Notes</a> <a href="/about/">About</a></span></nav>
+<main>
+<article><h1>Arch Linux for scientific computing</h1><time>2026-07-30</time><h2>Why Arch</h2>
+<ul>
+<li><strong>Rolling release</strong> — always get the latest kernel, compilers (GCC, Clang), Python, CUDA, ROCm. No waiting 6 months for a new Ubuntu release to get updated libraries.</li>
+<li><strong>AUR (Arch User Repository)</strong> — VASP, Quantum ESPRESSO, SIESTA, netcdf, hdf5, openmpi, and tons of scientific packages are available without hunting down PPAs or building manually.</li>
+<li><strong>Minimal base</strong> — no bloat. Install exactly what you need.</li>
+<li><strong>Up-to-date toolchain</strong> — GCC, LLVM/Clang, Intel oneAPI are current. Important for scientific code that needs modern compiler features.</li>
+<li><strong>Wiki</strong> — the Arch Wiki is the best Linux documentation on the internet. Every kernel parameter, driver issue, and CUDA setup is documented.</li>
+<li><strong>KISS philosophy</strong> — you know exactly what&#39;s installed and why. Reproducible setups.</li>
+</ul>
+<h2>The Downsides</h2>
+<ul>
+<li><strong>Maintenance overhead</strong> — you must read the news before <code>pacman -Syu</code>. Kernel/NVIDIA driver mismatches are the most common issue.</li>
+<li><strong>NVIDIA drivers are fragile</strong> — kernel updates can break <code>nvidia</code> if you don&#39;t use <code>nvidia-dkms</code>. On Ubuntu, this is handled for you.</li>
+<li><strong>No vendor support</strong> — VASP officially supports CentOS/RHEL and Ubuntu. If something breaks, you&#39;re on your own.</li>
+<li><strong>Not for beginners</strong> — if you just want to do physics and not debug your OS, Ubuntu/Pop!_OS saves time.</li>
+</ul>
+<h2>Alternatives</h2>
+<h3>Ubuntu / Pop!_OS</h3>
+<p><strong>Pros:</strong></p>
+<ul>
+<li>&quot;It just works&quot; — NVIDIA drivers, CUDA, and most scientific packages have official <code>.deb</code> support.</li>
+<li>LTS releases are stable for years. Good for a machine that must not break.</li>
+<li>Largest community — every issue has an Ubuntu-specific answer.</li>
+<li>VASP officially supports Ubuntu.</li>
+</ul>
+<p><strong>Cons:</strong></p>
+<ul>
+<li>Old packages on LTS. Python might be 3.10 when you need 3.12 features.</li>
+<li>PPAs are messy — Ubuntu&#39;s equivalent of AUR is fragmented across launchpad PPAs.</li>
+<li>Snaps are forced on recent Ubuntu releases.</li>
+</ul>
+<p><strong>Verdict:</strong> Best if you want zero maintenance and don&#39;t need bleeding-edge software.</p>
+<h3>Fedora</h3>
+<p><strong>Pros:</strong></p>
+<ul>
+<li>Semi-rolling — fresh packages, more tested than Arch.</li>
+<li>Good SELinux integration (security-conscious labs).</li>
+<li>Red Hat ecosystem — if your HPC cluster runs RHEL, Fedora is the upstream.</li>
+<li>Good Wayland + PipeWire defaults.</li>
+</ul>
+<p><strong>Cons:</strong></p>
+<ul>
+<li>Smaller community than Ubuntu for scientific packages.</li>
+<li>RPM Fusion needed for NVIDIA drivers and non-free codecs.</li>
+</ul>
+<p><strong>Verdict:</strong> Good middle ground between Arch and Ubuntu. Modern but stable.</p>
+<h3>NixOS</h3>
+<p><strong>Pros:</strong></p>
+<ul>
+<li><strong>Reproducible</strong> — your entire system configuration is a single file. Perfect for sharing setups with collaborators.</li>
+<li>Rollbacks — if an update breaks something, just reboot into the previous generation.</li>
+<li><code>nix-shell</code> — create per-project environments with exact dependencies. No more &quot;it works on my machine.&quot;</li>
+<li>Great for HPC — you can reproduce the exact same environment on your laptop, desktop, and cluster.</li>
+</ul>
+<p><strong>Cons:</strong></p>
+<ul>
+<li><strong>Steep learning curve</strong> — Nix is a functional language. Everything is different.</li>
+<li>NVIDIA/CUDA setup is harder than on Arch or Ubuntu.</li>
+<li>Documentation is improving but still sparse.</li>
+</ul>
+<p><strong>Verdict:</strong> The future of scientific computing environments, but not yet easy enough for daily driver use unless you&#39;re willing to invest time.</p>
+<h3>Debian Stable</h3>
+<p><strong>Pros:</strong></p>
+<ul>
+<li>Rock-solid stable. Will not break for years.</li>
+<li>Huge package repository.</li>
+<li>Official base for many HPC cluster images.</li>
+</ul>
+<p><strong>Cons:</strong></p>
+<ul>
+<li>Ancient packages. Python, CUDA, compilers will be 1-3 years old.</li>
+<li>Not suitable for a workstation where you need recent ML libraries.</li>
+</ul>
+<p><strong>Verdict:</strong> Good for servers or HPC login nodes, bad for a developer workstation.</p>
+<h2>OS Recommendation by Use Case</h2>
+<table>
+<thead>
+<tr>
+<th>Use case</th>
+<th>Best OS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Daily driver + ML + physics, enjoy tinkering</td>
+<td><strong>Arch Linux</strong></td>
+</tr>
+<tr>
+<td>Zero maintenance, just works</td>
+<td><strong>Ubuntu LTS</strong></td>
+</tr>
+<tr>
+<td>Balance of fresh packages and stability</td>
+<td><strong>Fedora</strong></td>
+</tr>
+<tr>
+<td>Reproducible research, shared setups</td>
+<td><strong>NixOS</strong></td>
+</tr>
+<tr>
+<td>HPC cluster / server</td>
+<td><strong>Debian Stable</strong> or <strong>RHEL/Rocky</strong></td>
+</tr>
+</tbody></table>
+<h2>Arch-Specific Tips for Physics/ML</h2>
+<h3>CUDA Setup</h3>
+<pre><code class="language-bash"># Install nvidia-dkms so kernel updates don&#39;t break drivers
+pacman -S nvidia-dkms nvidia-utils cuda
+</code></pre>
+<h3>ROCm Setup</h3>
+<pre><code class="language-bash"># For AMD GPUs
+pacman -S rocm-hip-sdk rocm-opencl-sdk
+# Consider using a container for ROCm to avoid mesa conflicts
+</code></pre>
+<h3>Scientific Stack</h3>
+<pre><code class="language-bash">pacman -S python python-numpy python-scipy python-matplotlib \
+          python-pandas python-jupyterlab python-pytorch \
+          openmpi blas lapack fftw hdf5 netcdf
+</code></pre>
+<h3>DFT Software (AUR)</h3>
+<pre><code class="language-bash"># Quantum ESPRESSO, SIESTA, and many others are in the AUR
+yay -S quantum-espresso siesta cp2k
+# VASP requires a license, build from source using AUR pkgbuild
+</code></pre>
+<h3>Containers (Recommended for Reproducibility)</h3>
+<ul>
+<li>Use <code>docker</code> or <code>apptainer</code> (HPC-friendly) for complex stacks like ROCm, specific CUDA versions, or VASP builds.</li>
+<li>Keeps your base system clean and makes results reproducible.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

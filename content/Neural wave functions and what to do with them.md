@@ -9,13 +9,13 @@ With accurate solutions to the many electron Schrodinger equation all the chemis
 
 # Introduction
 
-The success of deep Learning across different fields like protein folding  @jumper2021highly, visual modeling @dosovitskiy2021imageworth16x16words, ODEs solvers @RAISSI2019686 has sparked great interest from the scientific community to apply DL methods to their fields. 
+The success of deep Learning across different fields like protein folding, visual modeling, ODEs solvers has sparked great interest from the scientific community to apply DL methods to their fields. 
 
-Quantum Chemistry, specifically finding a good aproximmation for the Quantum Many-Body wave eqaution  the is one of those places where have shown that deep learning could overpass traditional methods @Luo_2019 , @Qiao_2020, but there is still many challenges specifically, the computational power needed for large molecules becomes prohibitively expensive. 
+Quantum Chemistry, specifically finding a good aproximmation for the Quantum Many-Body wave eqaution  the is one of those places where have shown that deep learning could overpass traditional methods,, but there is still many challenges specifically, the computational power needed for large molecules becomes prohibitively expensive. 
 
-Tackling that problem the Transformer architecture had demonstrate that scaling laws are not so much complicated for him. Cite
+Tackling that problem the Transformer architecture had demonstrate that scaling laws are not so much complicated for him.
 
-Motivated for that in this work I develop a transformer architecture called Psifomer. @vonglehn2023selfattentionansatzabinitioquantum  
+Motivated for that in this work I develop a transformer architecture called Psifomer.  
 
 # Objectives
 
@@ -52,7 +52,7 @@ In quantum chemistry is regular used atomic units, the unit of distance is the B
 In its time-independent form the Schrodinger equation can be written as a eigenfunction equation.
 
 
-$$ \hat{H}\psi(\mathbf{x}_{0},\dots ,\mathbf{x}_{n})=E\psi(\mathbf{x}_{1},\dots ,\mathbf{x}_{n}) $$
+$$ \hat{H}\psi(\mathbf{x}_{0},\dots,\mathbf{x}_{n})=E\psi(\mathbf{x}_{1},\dots,\mathbf{x}_{n}) $$
 
 Where $\hat{H}$ is a Hermitian linear operator called the Hamiltonian and the scalar eigenvalue $E$ corresponds to the energy of a particular solution.
 
@@ -71,10 +71,10 @@ Where $Z_{I}$ are the [[atomic number]] $r_{i}$ is the distance from a reference
 Now the [[Fermi Dirac Statistics]] tell us that this solution of this equation should be **anti symmetric** this is:
 
 $$
-\psi(\dots,\mathbf{x}_{i},\dots,\mathbf{x}_{j},\dots)=-\psi(\dots ,\mathbf{x}_{j},\dots ,\mathbf{x}_{i},\dots)
+\psi(\dots,\mathbf{x}_{i},\dots,\mathbf{x}_{j},\dots)=-\psi(\dots,\mathbf{x}_{j},\dots,\mathbf{x}_{i},\dots)
 $$
 
-The potential energy becomes infinite when two electrons overlap , this could be formalized via the [[Kato Cusp Conditions]], a Jastrow factor $\exp(\mathcal{J})$. The explicit form of $\mathcal{J}$ depends on the author.
+The potential energy becomes infinite when two electrons overlap, this could be formalized via the [[Kato Cusp Conditions]], a Jastrow factor $\exp(\mathcal{J})$. The explicit form of $\mathcal{J}$ depends on the author.
 
 ## Approximating a solution
 
@@ -105,7 +105,7 @@ And here we use [[Metropolis algorithm]] to work in real life.
 
 They are a quite example of it.
 
-examples @shangSolvingManyelectronSchrodinger2025 Related work
+examples Related work
 
 ### Neural Networksee
 
@@ -114,7 +114,7 @@ examples @shangSolvingManyelectronSchrodinger2025 Related work
 
 ### Fermi Net
 
-A very important work for us is: Fermi Net @Pfau_2020  it uses different MLP to learn the forms of the orbitals. Their ansatz is: [[Fermi Net]]
+A very important work for us is: Fermi Net  it uses different MLP to learn the forms of the orbitals. Their ansatz is: [[Fermi Net]]
 
 $$ \psi(\mathbf{x}_{i},\dots,\mathbf{x}_{n})=\sum_{k}\omega_{k}\det[\Phi ^{k}] $$
 
@@ -186,14 +186,14 @@ Motivated for the antisymmetry and the Kato cusp conditions our **Ansatz** take 
 
 There exist several architectures that I can use Recurrent Neural Network, Long Short Term Memory. 
 
-@Vaswani2017 
+ 
 
 Recurrent Neural Network are: [[Recurrent Neural Network]]
 And long short term memory are: [[Long Short Memory]]
 
 Why on earth I would use [[Transformer]]? They are extremely good finding relations between its elements. And the best is that scale well due its [[Transform Architecture]]
 
-Attention mechanism appear with @bahdanau2014neural but it didn't work so:
+Attention mechanism appear with but it didn't work so:
 
 - [[Attention mechanism]]
 - [[Self attention mechanism on one head]]
@@ -207,7 +207,7 @@ $$
 
 # Psi Former
 
-[[Psi Former Ansatz]]. @vonglehn2023selfattentionansatzabinitioquantum
+[[Psi Former Ansatz]].
 $$ \Psi_{\theta}(\mathbf{x})=\exp(\mathcal{J}_{\theta}(\mathbf{x}))\sum_{k=1}^{N_{\det}}\det[\boldsymbol{\Phi}_{\theta}^{k}(x)] $$
 
 Where $\mathcal{J}_{\theta}$ is the [[Jastrow Factor for si Former]] and $\Phi$ are [[orbital for neural network fermi net|orbitals]]. 
@@ -264,7 +264,7 @@ For this project we are going to be using Pytorch due his user-friendly and supp
 
 Due the high computational power needed we are going to using GPUS and of course CUDA.
 
-Is clear that we are going to use virtual GPUS, for that matter we have two option or well use a GPU via SSH or directly using services like Azure , Colab, or anothers matters.
+Is clear that we are going to use virtual GPUS, for that matter we have two option or well use a GPU via SSH or directly using services like Azure, Colab, or anothers matters.
 
 The election of the GPU is not trivial. use TPUS are not a bad idea.
 

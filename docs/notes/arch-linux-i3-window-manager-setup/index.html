@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arch Linux i3 window manager setup</title>
+<meta name="description" content="A complete dotfiles configuration for Arch Linux with i3 window manager, designed for a CLI-first experience with fast boot times and minimal resource">
+<link rel="canonical" href="https://jorgemunozl.github.io/notes/arch-linux-i3-window-manager-setup/">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="Arch Linux i3 window manager setup">
+<meta property="og:description" content="A complete dotfiles configuration for Arch Linux with i3 window manager, designed for a CLI-first experience with fast boot times and minimal resource">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jorgemunozl.github.io/notes/arch-linux-i3-window-manager-setup/">
+<meta property="og:image" content="https://jorgemunozl.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PQPD71NTXH"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PQPD71NTXH')</script>
+</head>
+<body>
+<nav><a href="/">Jorge Munoz</a><span><a href="/notes/">Notes</a> <a href="/about/">About</a></span></nav>
+<main>
+<article><h1>Arch Linux i3 window manager setup</h1><time>2025-10-27</time><p>A complete dotfiles configuration for Arch Linux with i3 window manager, designed for a CLI-first experience with fast boot times and minimal resource usage.</p>
+<h2>🚀 Features</h2>
+<ul>
+<li><strong>CLI-First Boot</strong>: System boots directly to command line for faster startup</li>
+<li><strong>i3 Window Manager</strong>: Lightweight, tiling window manager</li>
+<li><strong>Auto-login</strong>: Automatic login to TTY1 for immediate access</li>
+<li><strong>Custom Keybindings</strong>: Optimized shortcuts for productivity</li>
+<li><strong>Minimal Resource Usage</strong>: Fast and efficient system</li>
+<li><strong>One-Command Installation</strong>: Automated setup scripts</li>
+</ul>
+<h2>📋 Prerequisites</h2>
+<ul>
+<li>Fresh Arch Linux installation</li>
+<li>Internet connection</li>
+<li>User account with sudo privileges</li>
+<li>Git installed (<code>sudo pacman -S git</code>)</li>
+</ul>
+<h2>🛠️ Installation</h2>
+<h3>Step 1: Pre-Installation Check</h3>
+<p><strong>⚠️ IMPORTANT: Always run the pre-installation check first!</strong></p>
+<pre><code class="language-bash"># Using HTTPS (recommended for most users)
+git clone https://github.com/jorgemunozl/arch-i3-setup.git
+cd arch-i3-setup
+./check_prereqs.sh
+</code></pre>
+<blockquote>
+<p><strong>Note</strong>: If you have SSH keys configured, you can also use:</p>
+<pre><code class="language-bash">git clone git@github.com:jorgemunozl/arch-i3-setup.git
+</code></pre>
+</blockquote>
+<p>This will verify:</p>
+<ul>
+<li>✅ You&#39;re on Arch Linux</li>
+<li>✅ Internet connection works</li>
+<li>✅ You have sudo privileges </li>
+<li>✅ All configuration files are present</li>
+<li>✅ Sufficient disk space available</li>
+</ul>
+<h3>Step 2: Main Installation</h3>
+<p>Only proceed if the pre-check passes:</p>
+<pre><code class="language-bash"># Optional: Cache sudo password to minimize prompts
+sudo -v
+
+# Run the main installation
+./install_i3.sh
+</code></pre>
+<blockquote>
+<p><strong>Tip</strong>: <code>sudo -v</code> refreshes your sudo timestamp, so you won&#39;t be prompted for your password multiple times during installation.</p>
+</blockquote>
+<p>The script will:</p>
+<ul>
+<li>Install i3 window manager and dependencies</li>
+<li>Configure auto-login to TTY1</li>
+<li>Set up essential system services</li>
+<li>Copy configuration files safely</li>
+</ul>
+<h3>Step 3: Post-Installation Setup</h3>
+<pre><code class="language-bash">./post_install.sh
+</code></pre>
+<p>This adds:</p>
+<ul>
+<li>Desktop entries</li>
+<li>Wallpaper configuration</li>
+<li>Utility scripts</li>
+<li>User services</li>
+</ul>
+<h3>Step 4: Reboot</h3>
+<pre><code class="language-bash">sudo reboot
+</code></pre>
+<h2>🎯 Usage</h2>
+<p>After reboot, you&#39;ll automatically login to the command line interface.</p>
+<h3>Starting the GUI</h3>
+<p>To start the i3 window manager:</p>
+<pre><code class="language-bash">startx
+</code></pre>
+<p>Or use the custom script:</p>
+<pre><code class="language-bash">./start_i3.sh
+</code></pre>
+<h3>Key Bindings</h3>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Super + Enter</code></td>
+<td>Open terminal</td>
+</tr>
+<tr>
+<td><code>Super + d</code></td>
+<td>Application launcher (dmenu)</td>
+</tr>
+<tr>
+<td><code>Super + Shift + q</code></td>
+<td>Close focused window</td>
+</tr>
+<tr>
+<td><code>Super + Shift + r</code></td>
+<td>Restart i3</td>
+</tr>
+<tr>
+<td><code>Super + Shift + e</code></td>
+<td>Exit i3 (instant, no confirmation)</td>
+</tr>
+<tr>
+<td><code>Super + 1-9</code></td>
+<td>Switch to workspace 1-9</td>
+</tr>
+<tr>
+<td><code>Super + Shift + 1-9</code></td>
+<td>Move window to workspace 1-9</td>
+</tr>
+<tr>
+<td><code>Super + h/v</code></td>
+<td>Split horizontal/vertical</td>
+</tr>
+<tr>
+<td><code>Super + f</code></td>
+<td>Toggle fullscreen</td>
+</tr>
+<tr>
+<td><code>Super + Space</code></td>
+<td>Toggle floating window</td>
+</tr>
+</tbody></table>
+<h3>Utility Scripts</h3>
+<p>Located in <code>~/scripts/</code>:</p>
+<pre><code class="language-bash"># Brightness control
+~/scripts/brightness.sh up    # Increase brightness
+~/scripts/brightness.sh down  # Decrease brightness
+
+# Volume control
+~/scripts/volume.sh up        # Increase volume
+~/scripts/volume.sh down      # Decrease volume
+~/scripts/volume.sh mute      # Toggle mute
+
+# Screenshots
+~/scripts/screenshot.sh       # Take screenshot
+</code></pre>
+<h2>📁 Configuration Files</h2>
+<pre><code>arch-i3-setup/
+├── .config/
+│   ├── i3/
+│   │   └── config              # i3 window manager configuration
+│   ├── i3status/
+│   │   └── config              # Status bar configuration
+│   └── alacritty/
+│       └── alacritty.yml       # Terminal emulator configuration
+├── .xinitrc                    # X11 initialization (full version)
+├── .xinitrc.minimal            # X11 initialization (minimal version)
+├── .bashrc                     # Bash configuration with aliases
+├── install_i3.sh              # Main installation script
+├── post_install.sh            # Post-installation configuration
+├── start_i3.sh                # Script to start i3
+└── README.md                   # This file
+</code></pre>
+<h2>🎨 Customization</h2>
+<h3>X11 Initialization (.xinitrc)</h3>
+<p>The <code>.xinitrc</code> file controls what happens when you run <code>startx</code>. It includes:</p>
+<p><strong>Automatic Detection &amp; Safety:</strong></p>
+<ul>
+<li>Checks for optional programs before running them</li>
+<li>Provides fallbacks when programs aren&#39;t installed</li>
+<li>Ensures i3 always starts successfully</li>
+</ul>
+<p><strong>Features:</strong></p>
+<ul>
+<li>Sets US keyboard layout (change <code>setxkbmap us</code> to your preference)</li>
+<li>Starts compositor (picom) for transparency effects</li>
+<li>Sets wallpaper or solid background color</li>
+<li>Launches network manager applet (if installed)</li>
+<li>Starts bluetooth manager (if installed)</li>
+<li>Disables screen blanking</li>
+<li>Launches i3 window manager</li>
+</ul>
+<p><strong>Optional Programs:</strong>
+If these aren&#39;t installed, <code>.xinitrc</code> will skip them gracefully:</p>
+<pre><code class="language-bash">sudo pacman -S picom feh network-manager-applet blueman
+</code></pre>
+<p><strong>Minimal Version:</strong>
+For testing or minimal setups, use <code>.xinitrc.minimal</code>:</p>
+<pre><code class="language-bash">cp .xinitrc.minimal ~/.xinitrc
+</code></pre>
+<h3>Wallpapers</h3>
+<p>Place your wallpaper in <code>~/Pictures/</code> as:</p>
+<ul>
+<li><code>wallpaper.jpg</code> or <code>wallpaper.png</code></li>
+</ul>
+<h3>i3 Configuration</h3>
+<p>Edit <code>~/.config/i3/config</code> to customize:</p>
+<ul>
+<li>Key bindings</li>
+<li>Workspace names</li>
+<li>Window rules</li>
+<li>Startup applications</li>
+</ul>
+<h3>Terminal</h3>
+<p>Edit <code>~/.config/alacritty/alacritty.yml</code> to customize:</p>
+<ul>
+<li>Colors</li>
+<li>Fonts</li>
+<li>Opacity</li>
+<li>Key bindings</li>
+</ul>
+<h3>Aliases</h3>
+<p>Edit <code>~/.bashrc</code> to add custom aliases and functions.</p>
+<h2>🔧 System Services</h2>
+<p>The installation configures:</p>
+<ul>
+<li><strong>Auto-login</strong>: Automatic login to TTY1</li>
+<li><strong>NetworkManager</strong>: Network management</li>
+<li><strong>Bluetooth</strong>: Bluetooth support</li>
+<li><strong>User services</strong>: Background applications</li>
+</ul>
+<h2>📊 System Information</h2>
+<p>Display system info:</p>
+<pre><code class="language-bash">neofetch
+</code></pre>
+<p>Monitor system resources:</p>
+<pre><code class="language-bash">htop
+</code></pre>
+<h2>🚨 Troubleshooting &amp; Recovery</h2>
+<h3>🔧 Quick Fix Tool</h3>
+<p>If you&#39;re having any pacman or installation issues, use the dedicated troubleshooting tool:</p>
+<pre><code class="language-bash">./fix_pacman.sh
+</code></pre>
+<p>This interactive script will:</p>
+<ul>
+<li>✅ Diagnose common pacman issues</li>
+<li>🔧 Provide automatic fixes</li>
+<li>🎯 Guide you through manual solutions</li>
+<li>🤖 Auto-fix mode for common problems</li>
+</ul>
+<h3>🎮 NVIDIA Fix Tool</h3>
+<p>For NVIDIA firmware conflicts and graphics issues:</p>
+<pre><code class="language-bash">./fix_nvidia_firmware.sh
+</code></pre>
+<p>This interactive script will:</p>
+<ul>
+<li>🔍 Detect NVIDIA hardware and conflicts</li>
+<li>🛠️ Resolve firmware filesystem conflicts</li>
+<li>⚡ Install appropriate drivers (open source or proprietary)</li>
+<li>🔧 Fix common NVIDIA installation issues</li>
+</ul>
+<h3>If Something Goes Wrong</h3>
+<p><strong>Recovery Script</strong>: Run if installation fails</p>
+<pre><code class="language-bash">./recovery.sh
+</code></pre>
+<p>Options include:</p>
+<ul>
+<li>Check system status</li>
+<li>Restore .bashrc backup</li>
+<li>Remove auto-login</li>
+<li>Reset i3 to minimal config</li>
+<li>Install missing packages</li>
+<li>Complete removal</li>
+</ul>
+<h3>Common Issues</h3>
+<p><strong>X Server / startx command not found errors</strong></p>
+<pre><code class="language-bash"># Error: &quot;command not found&quot; in .xinitrc at line 56
+# This happens when optional programs aren&#39;t installed
+
+# Solution 1: Install optional packages
+sudo pacman -S picom feh network-manager-applet blueman
+
+# Solution 2: Use minimal .xinitrc (for testing)
+cp .xinitrc.minimal ~/.xinitrc
+
+# Solution 3: The .xinitrc already has safety checks - just copy it:
+cp .xinitrc ~/.xinitrc
+</code></pre>
+<p><strong>Package database update fails</strong></p>
+<pre><code class="language-bash"># Error: &quot;Failed to update package database!&quot;
+# Try these solutions in order:
+
+# 1. Force refresh package databases
+sudo pacman -Syy
+
+# 2. Remove package database lock (if another pacman is stuck)
+sudo rm /var/lib/pacman/db.lck
+sudo pacman -Syy
+
+# 3. Check for running pacman processes
+ps aux | grep pacman
+sudo killall pacman  # if any are found
+
+# 4. Update mirrors (if repositories are slow/broken)
+sudo pacman -S reflector
+sudo reflector --latest 20 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+
+# 5. Force full system update
+sudo pacman -Syyu
+</code></pre>
+<p><strong>NVIDIA firmware conflicts</strong></p>
+<pre><code class="language-bash"># Error: &quot;linux-firmware-nvidia /usr/lib/firmware/nvidia/... exists in filesystem&quot;
+# Use the dedicated NVIDIA fix tool:
+./fix_nvidia_firmware.sh
+
+# Or manual fix:
+sudo pacman -S --overwrite=&#39;*&#39; linux-firmware
+sudo pacman -S --overwrite=&#39;*&#39; nvidia nvidia-utils
+</code></pre>
+<p><strong>X Server won&#39;t start</strong></p>
+<pre><code class="language-bash"># Check logs
+cat /var/log/Xorg.0.log
+
+# Install graphics drivers
+sudo pacman -S xf86-video-intel  # Intel
+sudo pacman -S xf86-video-amdgpu # AMD
+sudo pacman -S nvidia            # NVIDIA
+</code></pre>
+<p><strong>Audio not working</strong></p>
+<pre><code class="language-bash">sudo pacman -S pulseaudio pulseaudio-alsa
+pulseaudio --start
+</code></pre>
+<p><strong>Network issues</strong></p>
+<pre><code class="language-bash">sudo systemctl status NetworkManager
+sudo systemctl restart NetworkManager
+</code></pre>
+<p><strong>Alacritty version compatibility issues</strong></p>
+<pre><code class="language-bash"># If Alacritty fails to start, try the legacy config
+cp ~/.config/alacritty/alacritty_legacy.yml ~/.config/alacritty/alacritty.yml
+
+# Or install a specific Alacritty version
+sudo pacman -S alacritty
+</code></pre>
+<p><strong>Rollback Auto-login</strong></p>
+<pre><code class="language-bash">sudo rm -f /etc/systemd/system/getty@tty1.service.d/autologin.conf
+</code></pre>
+<h2>🔄 Updates</h2>
+<p>To update the system:</p>
+<pre><code class="language-bash"># Update packages
+sudo pacman -Syu
+
+# Update AUR packages (if yay is installed)
+yay -Syu
+</code></pre>
+<h2>🤝 Contributing</h2>
+<ol>
+<li>Fork the repository</li>
+<li>Create a feature branch</li>
+<li>Make your changes</li>
+<li>Test thoroughly</li>
+<li>Submit a pull request</li>
+</ol>
+<h2>📝 License</h2>
+<p>This project is licensed under the MIT License.</p>
+<h2>👤 Author</h2>
+<ul>
+<li>GitHub: <a href="https://github.com/jorgemunozl">@jorgemunozl</a></li>
+<li>Repository: <a href="https://github.com/jorgemunozl/arch-i3-setup">arch-i3-setup</a></li>
+</ul>
+<h2>🙏 Acknowledgments</h2>
+<ul>
+<li><a href="https://i3wm.org/">i3 Window Manager</a></li>
+<li><a href="https://archlinux.org/">Arch Linux Community</a></li>
+<li><a href="https://github.com/LukeSmithxyz/voidrice">Luke Smith&#39;s dotfiles</a> (inspiration)</li>
+</ul>
+<h2>📚 Additional Resources</h2>
+<ul>
+<li><a href="https://i3wm.org/docs/userguide.html">i3 User Guide</a></li>
+<li><a href="https://wiki.archlinux.org/">Arch Linux Wiki</a></li>
+<li><a href="https://reddit.com/r/unixporn">r/unixporn</a> (for inspiration)</li>
+</ul>
+<hr>
+<p><strong>Happy tiling! 🚀</strong></p>
+</article>
+</main>
+</body>
+</html>

@@ -9,7 +9,7 @@
     "linkedin": "node scripts/linkedin.js"
   },
   "dependencies": {
-    "katex": "^0.16.22",
-    "marked": "^15.0.0"
+    "katex": "^0.19.1",
+    "marked": "^18.4.2"
   }
 }

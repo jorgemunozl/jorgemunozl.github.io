@@ -47,7 +47,9 @@ const notes = readdirSync('content')
     }
     // [[Note|label]] has no page to point at, so keep only the text
     body = body.replace(/(?<!!)\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, target, label) => label ?? target);
-    const excerpt = (body.split('\n').find((l) => /^[A-Za-z]/.test(l) && l.length > 40) ?? BIO).slice(0, 150).trim();
+    body = body.replace(/^\s*# .*\n/, ''); // the page already prints the title
+    const first = body.split('\n').map((l) => l.replace(/^\s*[-*>]\s+/, '').replace(/\*\*|`|\[([^\]]*)\]\([^)]*\)/g, '$1')).find((l) => /^[A-Za-z]/.test(l) && l.length > 40);
+    const excerpt = (first ?? BIO).slice(0, 150).trim();
     const title = f.slice(0, -3);
     return { title, slug: slugify(title), date, excerpt, html: marked.parse(body) };
   })
